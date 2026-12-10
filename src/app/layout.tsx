@@ -40,7 +40,7 @@ n.queue=[];t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];
 s.parentNode.insertBefore(t,s)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '2232668920665352');
+fbq('init', '1652150779123607');
 fbq('track', 'PageView');`,
           }}
         />
@@ -50,7 +50,7 @@ fbq('track', 'PageView');`,
             height={1}
             width={1}
             style={{ display: "none" }}
-            src="https://www.facebook.com/tr?id=2232668920665352&ev=PageView&noscript=1"
+            src="https://www.facebook.com/tr?id=1652150779123607&ev=PageView&noscript=1"
             alt=""
           />
         </noscript>
