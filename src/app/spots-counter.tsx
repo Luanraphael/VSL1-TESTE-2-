@@ -2,22 +2,42 @@
 
 import { useEffect, useRef } from "react";
 
-const STORAGE_KEY = "vsl-spots-left";
-const START = 23;
+const STORAGE_KEY = "vsl-spots-left-v2";
+const START = 30;
+const LAST_DROP = 3;
+// Chega em 3 dois minutos antes do fim e cai para 2 no último minuto.
+const REACH_LAST_DROP_BEFORE_END = 120;
+const FINAL_MINUTE = 60;
+const FALLBACK_DURATION = 1768;
+
+// Variação fixa de cada intervalo, para a queda não parecer um relógio (sempre a mesma em cada visita).
+const JITTER = [
+  1, 0.85, 1.15, 0.9, 1.1, 0.8, 1.2, 0.95, 1.05, 0.85, 1.15, 0.9, 1.1, 1, 0.8, 1.2, 0.95, 1.05, 0.9, 1.1, 0.85, 1.15,
+  1, 0.9, 1.1, 0.95, 1.05,
+];
 
 /**
- * Vagas no tempo do vídeo: 23 no pitch, 17 após 10s, 9 após mais 30s, 5 após mais 60s,
- * 3 após mais 2min, 2 nos últimos 5min da VSL e 1 nos últimos 2min (nunca chega a 0).
+ * Vagas no tempo do vídeo: começa em 30 no pitch e desce sem parar até 3. Os primeiros intervalos
+ * são de 2 a 4s (quando todo mundo olha para o botão) e vão crescendo até ~35s perto do fim.
+ * Fica em 3 até o último minuto, quando cai para 2 (nunca menos que isso).
  */
 function spotsAt(time: number, duration: number, pitchSeconds: number) {
-  if (duration && time >= duration - 120) return 1;
-  if (duration && time >= duration - 300) return 2;
-  const sincePitch = time - pitchSeconds;
-  if (sincePitch >= 220) return 3;
-  if (sincePitch >= 100) return 5;
-  if (sincePitch >= 40) return 9;
-  if (sincePitch >= 10) return 17;
-  return START;
+  const end = duration || FALLBACK_DURATION;
+  if (time >= end - FINAL_MINUTE) return LAST_DROP - 1;
+
+  const window = end - REACH_LAST_DROP_BEFORE_END - pitchSeconds;
+  const drops = START - LAST_DROP;
+  const weights = Array.from({ length: drops }, (_, k) => (1 + 16 * (k / (drops - 1)) ** 1.6) * JITTER[k % JITTER.length]);
+  const unit = window / weights.reduce((sum, w) => sum + w, 0);
+
+  let at = pitchSeconds;
+  let spots = START;
+  for (const weight of weights) {
+    at += weight * unit;
+    if (time < at) break;
+    spots--;
+  }
+  return spots;
 }
 
 type SmartPlayer = HTMLElement & { currentTime?: number; duration?: number };
@@ -54,7 +74,7 @@ export default function SpotsCounter({ pitchSeconds }: { pitchSeconds: number })
         localStorage.setItem(STORAGE_KEY, String(current));
       } catch {}
       render();
-    }, 500);
+    }, 250);
 
     return () => clearInterval(interval);
   }, [pitchSeconds]);
