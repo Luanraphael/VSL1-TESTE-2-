@@ -23,7 +23,7 @@ body {
 body {
   background: var(--bg);
   color: var(--ink);
-  font-family: "DM Sans", system-ui, sans-serif;
+  font-family: "Roboto", system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -54,11 +54,11 @@ body {
 
 .vsl-title {
   margin: 0;
-  font-family: "Nunito", system-ui, sans-serif;
-  font-size: clamp(25px, 6.4vw, 40px);
+  font-family: "Merriweather", Georgia, serif;
+  font-size: clamp(23px, 5.8vw, 36px);
   font-weight: 900;
-  line-height: 1.18;
-  letter-spacing: -0.01em;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
   text-align: center;
 }
 .vsl-accent {
@@ -68,20 +68,67 @@ body {
   display: block;
   margin-top: 10px;
   color: var(--ink-soft);
-  font-size: 0.62em;
-  font-weight: 800;
+  font-family: "Roboto", system-ui, sans-serif;
+  font-size: 0.6em;
+  font-weight: 700;
+  letter-spacing: 0;
 }
 
 .vsl-lead {
   margin: 14px 0 18px;
   color: var(--red-dark);
-  font-size: 19px;
+  font-size: clamp(17px, 4.6vw, 20px);
+  text-wrap: balance;
   font-weight: 700;
   text-align: center;
 }
 
 .vsl-player {
+  position: relative;
   width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+/* Contador de quem está assistindo, no canto superior esquerdo do vídeo. */
+.vsl-viewers {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 11px 6px 9px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.62);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  pointer-events: none;
+}
+.vsl-viewers strong {
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+.vsl-live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ff2d3d;
+  box-shadow: 0 0 0 0 rgba(255, 45, 61, 0.7);
+  animation: vsl-live 1.6s ease-out infinite;
+}
+@keyframes vsl-live {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 45, 61, 0.7);
+  }
+  100% {
+    box-shadow: 0 0 0 7px rgba(255, 45, 61, 0);
+  }
 }
 
 /* Fica escondido até o pitch; a VTurb troca o display para flex no minuto certo. */
@@ -99,6 +146,7 @@ body {
   align-items: center;
   width: 100%;
   max-width: 400px;
+  margin-bottom: 18px;
 }
 .vsl-spots-label {
   margin: 0;
@@ -112,7 +160,7 @@ body {
   display: block;
   margin-top: 2px;
   color: var(--red);
-  font-family: "Nunito", system-ui, sans-serif;
+  font-family: "Roboto", system-ui, sans-serif;
   font-size: 56px;
   font-weight: 900;
   line-height: 1;
@@ -130,34 +178,6 @@ body {
   }
 }
 
-.vsl-price {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin: 18px 0 14px;
-}
-.vsl-price-old {
-  color: var(--ink-soft);
-  font-size: 18px;
-  font-weight: 500;
-}
-.vsl-price-old s {
-  color: var(--red);
-  text-decoration-thickness: 2px;
-}
-.vsl-price-now {
-  color: var(--go-dark);
-  font-family: "Nunito", system-ui, sans-serif;
-  font-size: 52px;
-  font-weight: 900;
-  line-height: 1.05;
-}
-
-.vsl-currency {
-  margin: 14px 0 0;
-  color: #8a8a8a;
-  font-size: 14px;
-}
 .vsl-button {
   display: inline-flex;
   align-items: center;
@@ -170,7 +190,7 @@ body {
   background: var(--go);
   box-shadow: 0 6px 0 var(--go-dark), 0 14px 26px rgba(19, 138, 47, 0.32);
   color: #fff;
-  font-family: "Nunito", system-ui, sans-serif;
+  font-family: "Roboto", system-ui, sans-serif;
   font-size: clamp(17px, 4.6vw, 20px);
   font-weight: 900;
   letter-spacing: 0.01em;
@@ -198,7 +218,8 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .vsl-button {
+  .vsl-button,
+  .vsl-live-dot {
     animation: none;
   }
 }

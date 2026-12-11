@@ -17,7 +17,7 @@ export const viewport: Viewport = {
 
 // Fontes via Google Fonts direto: o next/font/google falha no Turbopack quando precisa baixá-las sem cache.
 const GOOGLE_FONTS_URL =
-  "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Nunito:wght@800;900&display=swap";
+  "https://fonts.googleapis.com/css2?family=Merriweather:wght@900&family=Roboto:wght@400;500;700;900&display=swap";
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (

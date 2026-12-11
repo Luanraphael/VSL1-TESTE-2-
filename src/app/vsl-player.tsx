@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import ViewerCount from "./viewer-count";
 
 const VIDEO_ID = "6b19ff487ba8d10b87dd0c58";
 const PLAYER_SRC =
@@ -36,5 +37,10 @@ export default function VslPlayer({ pitchSeconds, ctaSelector }: { pitchSeconds:
     return () => player.removeEventListener("player:ready", onReady);
   }, [pitchSeconds, ctaSelector]);
 
-  return <div className="vsl-player" dangerouslySetInnerHTML={{ __html: EMBED_HTML }} />;
+  return (
+    <div className="vsl-player">
+      <div dangerouslySetInnerHTML={{ __html: EMBED_HTML }} />
+      <ViewerCount />
+    </div>
+  );
 }
