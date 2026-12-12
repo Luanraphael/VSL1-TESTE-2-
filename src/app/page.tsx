@@ -1,4 +1,3 @@
-import SpotsCounter from "./spots-counter";
 import VslPlayer from "./vsl-player";
 
 const CHECKOUT = "https://pay.hotmart.com/K108878167C?checkoutMode=10";
@@ -24,8 +23,6 @@ export default function Home() {
         <VslPlayer pitchSeconds={PITCH_SECONDS} ctaSelector=".vsl-cta" />
 
         <div className="vsl-cta">
-          <SpotsCounter pitchSeconds={PITCH_SECONDS} />
-
           <a className="vsl-button" href={CHECKOUT}>
             QUIERO ASEGURAR MI LUGAR AHORA
           </a>
