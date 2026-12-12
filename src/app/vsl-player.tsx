@@ -3,9 +3,9 @@
 import { useEffect } from "react";
 import ViewerCount from "./viewer-count";
 
-const VIDEO_ID = "6b19ff487ba8d10b87dd0c58";
+const VIDEO_ID = "6b1c9ef1b1af2f1873bee066";
 const PLAYER_SRC =
-  "https://scripts.converteai.net/46297f0e-da56-4b17-a761-6026820d11d1/players/6b19ff487ba8d10b87dd0c58/v4/player.js";
+  "https://scripts.converteai.net/46297f0e-da56-4b17-a761-6026820d11d1/players/6b1c9ef1b1af2f1873bee066/v4/player.js";
 
 // Embed da VTurb exatamente como veio do painel (o script é injetado abaixo).
 const EMBED_HTML = `<vturb-smartplayer id="vid-${VIDEO_ID}" style="display: block; margin: 0 auto; width: 100%; max-width: 400px;"><div class="vturb-player-placeholder" style="position: relative; width: 100%; padding: 177.77777777777777% 0 0; z-index: 0; background-color: black;"></div></vturb-smartplayer>`;
